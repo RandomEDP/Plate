@@ -153,6 +153,12 @@ gh workflow run ios.yml -R RandomEDP/Plate --ref main -f testflight=true        
   board's own stops, or the whole run from National Rail's separate "Service Details" product (`Trains.serviceURL`) when the
   key covers it (401/403 turns that off for the session). Tapping any other non-button tile follows `TileTap` (PlateCore):
   a sheet from `TileDetails.swift`, or a jump to a Plate tab; add a case there with each new display-only `TileKind`.
+  **Noise meter** (`noise` tile, Ethan 9 December 2026: "at what point would my downstairs neighbours hear me"):
+  `Noise.swift` (PlateCore, `NoiseTests`) has the A-weighting filter, `NoiseLimits` (in the tile's options; 70 dB(A) day,
+  60 at night 23:00 to 07:00, 5 lower for bass-heavy sound; the reasoning is at the top of the file) and `NoiseWatch`
+  (alerts once it's been loud for most of a 10 s window, then not for 10 minutes). `App/Home/NoiseMeter.swift` runs the
+  microphone in measurement mode while a noise tile exists (`NoiseKeeper`), mixing with other audio; the calibration and
+  "keep listening in the background" are per device (`UserDefaults`). Nothing is recorded.
   The calendar tile can mix in reminders from chosen Reminders lists (`rlists` option, `CalendarTileSettings.agenda`,
   Ethan 15 November 2026, for a shared household list); `CalendarStore` reads them and ticks them off in EventKit.
   The `checklist` tile ("Today's list", `ChecklistTile.swift`) shows `CalendarTileSettings.todayList` (reminders due today plus today's events, option `events`, Ethan 15 November 2026); items added from it

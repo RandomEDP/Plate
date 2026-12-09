@@ -310,6 +310,9 @@ private struct MoreTilePicker: View {
                 AddRow(tile: DashboardTile(kind: .chores, title: "Chores", subtitle: "Whose turn it is, and a tick when it's done"), symbol: "checklist")
                 AddRow(tile: DashboardTile(kind: .bins, title: "Bin days", subtitle: "Which bin goes out next"), symbol: "trash")
                 AddRow(tile: DashboardTile(kind: .wifi, title: "Guest Wi-Fi", subtitle: "A code guests scan to join"), symbol: "wifi")
+                AddRow(tile: DashboardTile(kind: .noise, title: "Noise",
+                                           subtitle: "How loud it is, with a warning when the neighbours downstairs will probably hear"),
+                       symbol: "waveform")
                 AddRow(tile: DashboardTile(kind: .briefing, title: "Briefing", subtitle: "Says the weather, meals and chores out loud"), symbol: "speaker.wave.2.bubble")
             }
             SwiftUI.Section {

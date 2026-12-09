@@ -59,6 +59,9 @@ targets:
         NSCalendarsFullAccessUsageDescription: Plate shows your next few calendar events on its home dashboard.
         NSRemindersFullAccessUsageDescription: Plate shows reminders from the lists you choose on its home dashboard, and ticks them off when you tap them.
         NSPhotoLibraryUsageDescription: Plate shows a photo album you choose on the wall dashboard when nobody's using it.
+        NSMicrophoneUsageDescription: Plate's noise meter listens to how loud the flat is, to warn you when the neighbours downstairs will probably hear. Nothing is recorded or kept.
+        # The noise meter can keep listening with Plate in the background, if you switch that on in its tile.
+        UIBackgroundModes: [audio]
         NSSpeechRecognitionUsageDescription: Plate listens to recipe videos you give it, to write down the ingredients and method.
         CFBundleURLTypes:
           - CFBundleURLName: com.randomedp.plate

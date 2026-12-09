@@ -974,6 +974,7 @@ extension TileKind {
         case .folder: return "folder.fill"
         case .trains: return "tram.fill"
         case .checklist: return "checklist.checked"
+        case .noise: return "waveform"
         case .heading: return "textformat.size"
         case .spacer: return "square.dashed"
         case .unknown: return "questionmark"
