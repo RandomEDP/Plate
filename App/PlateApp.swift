@@ -12,6 +12,8 @@ struct PlateApp: App {
     @State private var music: MusicStore
     @State private var photos = PhotoStore()
     @State private var weather: WeatherStore
+    /// The noise meter, on while there's a noise tile.
+    @State private var noise = NoiseStore()
     /// Counts timers down and runs routines and schedules for as long as the app is open.
     @State private var engine: DashboardEngine
     @Environment(\.scenePhase) private var scenePhase
@@ -29,6 +31,7 @@ struct PlateApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
+                .modifier(NoiseKeeper())
                 .environment(engine)
                 .environment(model)
                 .environment(cloud)
@@ -36,6 +39,7 @@ struct PlateApp: App {
                 .environment(music)
                 .environment(photos)
                 .environment(weather)
+                .environment(noise)
                 .onAppear {
                     Task { await cloud.start() }
                     model.rollPlanForward()
@@ -79,6 +83,7 @@ struct RootView: View {
     @Environment(PhotoStore.self) private var photos
     @Environment(WeatherStore.self) private var weather
     @Environment(DashboardEngine.self) private var engine
+    @Environment(NoiseStore.self) private var noise
 
     var body: some View {
         @Bindable var model = model
@@ -106,12 +111,14 @@ struct RootView: View {
         .scrollDismissesKeyboard(.immediately)
         .fullScreenCover(isPresented: $model.showWall) {
             WallModeView()
+                .modifier(NoiseAlertBanner())
                 .environment(model)
                 .environment(home)
                 .environment(music)
                 .environment(photos)
                 .environment(weather)
                 .environment(engine)
+                .environment(noise)
         }
         .alert(inviteTitle, isPresented: Binding(get: { cloud.invite != nil }, set: { _ in })) {
             Button("Join") { if let invite = cloud.invite { Task { await cloud.accept(invite) } } }
@@ -140,6 +147,7 @@ struct RootView: View {
             }
         }
         .animation(.spring, value: model.banner)
+        .modifier(NoiseAlertBanner())
     }
 }
 

@@ -299,6 +299,8 @@ struct TileEditorView: View {
             CalendarSettings(options: $draft.options)
         case .checklist:
             CalendarSettings(options: $draft.options, forChecklist: true)
+        case .noise:
+            NoiseSettings(options: $draft.options)
         case .clock:
             Section("Clock") {
                 Picker("Face", selection: option("face")) {

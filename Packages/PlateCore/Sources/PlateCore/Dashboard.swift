@@ -83,6 +83,9 @@ public enum TileKind: String, Codable, Hashable, Sendable, CaseIterable {
     case trains
     /// Today's to-do list from chosen Reminders lists (repeating ones too), as bullets to tick off. `options["rlists"]`.
     case checklist
+    /// How loud it is, from the microphone, with a warning when the neighbours downstairs will probably hear.
+    /// Its limits are in `options` (see `NoiseLimits`).
+    case noise
     /// A title across the grid, to split it into sections.
     case heading
     /// An empty gap.
@@ -115,7 +118,7 @@ public enum TileKind: String, Codable, Hashable, Sendable, CaseIterable {
     public var isSingle: Bool {
         switch self {
         case .clock, .todaysMeals, .shoppingList, .useSoon, .nowPlaying, .weather, .timer, .chores, .bins,
-             .climate, .allOff, .forecast, .sun, .macros, .cookNow, .activity, .command, .briefing, .battery: return true
+             .climate, .allOff, .forecast, .sun, .macros, .cookNow, .activity, .command, .briefing, .battery, .noise: return true
         default: return false
         }
     }
@@ -194,7 +197,7 @@ public struct DashboardTile: Codable, Hashable, Sendable, Identifiable {
         case .clock, .musicAlbum, .todaysMeals, .shoppingList, .camera, .photoFrame, .playlist, .calendar, .chores,
              .wifi, .trains: return .large
         case .nowPlaying, .useSoon, .note, .room, .weather, .timer, .bins, .climate, .forecast, .activity, .command,
-             .heading, .cookNow, .macros: return .wide
+             .heading, .cookNow, .macros, .noise: return .wide
         case .checklist: return .tall
         default: return .small
         }

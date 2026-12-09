@@ -71,6 +71,7 @@ struct TileDetailView: View {
         case .wifi: return "Guest Wi-Fi"
         case .activity: return tile.name("Recently")
         case .checklist: return tile.name("Today")
+        case .noise: return tile.name("Noise")
         default: return tile.name()
         }
     }
@@ -86,6 +87,7 @@ struct TileDetailView: View {
         case .wifi: WiFiDetailView(tile: tile)
         case .activity: ActivityDetailView()
         case .checklist: ChecklistDetailView(tile: tile)
+        case .noise: NoiseDetailView()
         default: ContentUnavailableView("Nothing more to show", systemImage: "square.dashed")
         }
     }
