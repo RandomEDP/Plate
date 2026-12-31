@@ -16,6 +16,7 @@ struct RecipesView: View {
     @State private var confirmDelete = false
     @State private var reimporting: [UUID]?
     @State private var waiting = false
+    @State private var exporting = false
 
     enum Filter: String, CaseIterable, Identifiable {
         case all = "All", ready = "Can make", favourites = "Favourites", topRated = "Top rated", breakfast = "Breakfast", lunch = "Lunch", dinner = "Dinner", snack = "Snacks", sauces = "Sauces", saved = "Saved"
@@ -137,6 +138,10 @@ struct RecipesView: View {
                         .accessibilityLabel("Import many recipes")
                 }
                 ToolbarItem(placement: .topBarTrailing) {
+                    Button { exporting = true } label: { Image(systemName: "square.and.arrow.up.on.square") }
+                        .accessibilityLabel("Export all recipes")
+                }
+                ToolbarItem(placement: .topBarTrailing) {
                     Button { newRecipe = true } label: { Image(systemName: "square.and.pencil") }
                         .accessibilityLabel("Write a recipe")
                 }
@@ -180,6 +185,7 @@ struct RecipesView: View {
             .sheet(isPresented: $importing) { ImportRecipeView() }
             .sheet(isPresented: $ideas) { IdeasView() }
             .sheet(isPresented: $bulkImport) { BulkImportView() }
+            .sheet(isPresented: $exporting) { RecipeExportView() }
             .sheet(isPresented: $waiting) { WaitingVideosView() }
             .sheet(isPresented: Binding(get: { reimporting != nil }, set: { if !$0 { reimporting = nil } })) {
                 ReimportView(ids: reimporting ?? [])

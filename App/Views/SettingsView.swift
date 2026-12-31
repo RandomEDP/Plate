@@ -8,6 +8,7 @@ struct SettingsView: View {
     @State private var key = ""
     @State private var hasKey = Keychain.claudeKey != nil
     @State private var confirmReset = false
+    @State private var exportingRecipes = false
 
     var body: some View {
         @Bindable var model = model
@@ -72,6 +73,7 @@ struct SettingsView: View {
                 }
                 Section {
                     LabeledContent("Recipes", value: "\(model.recipes.count)")
+                    Button("Export all recipes", systemImage: "square.and.arrow.up") { exportingRecipes = true }
                     LabeledContent("Items in the kitchen", value: "\(model.household.inventory.count)")
                     Button("Clear everything", role: .destructive) { confirmReset = true }
                 } header: { Text("Data") } footer: {
@@ -81,6 +83,7 @@ struct SettingsView: View {
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .sheet(isPresented: $exportingRecipes) { RecipeExportView() }
             .confirmationDialog("Clear your kitchen, recipes, plan, lists and food log?", isPresented: $confirmReset, titleVisibility: .visible) {
                 Button("Clear everything", role: .destructive) { model.household = Household() }
             } message: {
