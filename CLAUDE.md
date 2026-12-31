@@ -116,6 +116,12 @@ gh workflow run ios.yml -R RandomEDP/Plate --ref main -f testflight=true        
   `main`), which shows the recipe and has an "Open in Plate" button to `plate://recipe#…`; `AppModel.open(sharedLink:)`
   shows it to save. Pasting the link into Import, or sharing it to Plate, works with no internet. The page and
   `RecipeShare.Payload` must change together; bump `v` for anything an older app couldn't read.
+- **Export all recipes** (Ethan, 31 December 2026, for meal planning elsewhere): Recipes toolbar or Settings → Data opens
+  `RecipeExportView`, which makes one Markdown file (`RecipeExport.markdown`, PlateCore, `RecipeExportTests`) to save or
+  share. His rules: every recipe and the total; "not saved" for anything missing, never guessed (a stated macro of 0 counts
+  as missing; Plate's own working-out is a separate line marked as an estimate); ingredients in g/ml where the unit
+  converts exactly; more than 5 steps joined into 5, word for word; `VegetarianCheck` flags meat and fish, and lists
+  things to check (Parmesan, Worcestershire, a meat word in the name or method). It only reads recipes.
 - **Share extension** (`ShareExtension/`): reads the shared link or text, parses it and appends to `inbox.json` in the
   app group; the app takes the inbox when it opens (`AppModel.collectInbox`).
 - **Duplicates:** `RecipeDuplicates.match` (PlateCore) finds a saved recipe that a new one repeats: the same post
